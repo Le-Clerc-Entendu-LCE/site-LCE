@@ -28,6 +28,7 @@ export default defineConfig({
         metier: resolve(__dirname, 'metier-clerc-notaire.html'),
         comptable: resolve(__dirname, 'metier-comptable-taxateur.html'),
         assistant: resolve(__dirname, 'metier-assistant-juridique.html'),
+        negociateur: resolve(__dirname, 'metier-negociateur-immobilier.html'),
         actualites: resolve(__dirname, 'actualites.html'),
         adherer: resolve(__dirname, 'adherer.html'),
         cotisation: resolve(__dirname, 'cotisation.html'),
