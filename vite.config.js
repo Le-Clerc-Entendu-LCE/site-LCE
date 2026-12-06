@@ -27,6 +27,7 @@ export default defineConfig({
         section: resolve(__dirname, 'section-syndicale.html'),
         metier: resolve(__dirname, 'metier-clerc-notaire.html'),
         comptable: resolve(__dirname, 'metier-comptable-taxateur.html'),
+        assistant: resolve(__dirname, 'metier-assistant-juridique.html'),
         actualites: resolve(__dirname, 'actualites.html'),
         adherer: resolve(__dirname, 'adherer.html'),
         cotisation: resolve(__dirname, 'cotisation.html'),

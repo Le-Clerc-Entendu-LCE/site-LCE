@@ -10,6 +10,7 @@ const NAV_LINKS = [
     key: 'metier',
     children: [
       { href: 'metier-clerc-notaire.html', label: 'Clerc de notaire' },
+      { href: 'metier-assistant-juridique.html', label: 'Assistant juridique' },
       { href: 'metier-comptable-taxateur.html', label: 'Comptable taxateur' },
     ],
   },
@@ -89,6 +90,7 @@ function buildFooter() {
             <li class="mb-2"><a href="vos-droits.html">Vos droits</a></li>
             <li class="mb-2"><a href="section-syndicale.html">Créer une section syndicale</a></li>
             <li class="mb-2"><a href="metier-clerc-notaire.html">Clerc de notaire</a></li>
+            <li class="mb-2"><a href="metier-assistant-juridique.html">Assistant juridique</a></li>
             <li class="mb-2"><a href="metier-comptable-taxateur.html">Comptable taxateur</a></li>
             <li class="mb-2"><a href="actualites.html">Actualités</a></li>
             <li class="mb-2"><a href="adherer.html">Adhérer</a></li>
