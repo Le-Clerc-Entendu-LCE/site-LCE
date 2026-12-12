@@ -262,9 +262,180 @@ def post18():
     return enregistrer(img, "Post18", "2027_01_post_18_visuel_savoir_faire_10_points_CCN.jpeg")
 
 
+
+# ══════════════════ MODULE 4 — TEMPS & CONGÉS ══════════════════
+
+M4 = "MODULE 4 · TEMPS & CONGÉS"
+M5 = "MODULE 5 · SANTÉ & FAMILLE"
+
+
+def post23():
+    img, d = nouveau()
+    y = entete(d, M4, "Temps partiel", "Mêmes droits, salaire au prorata.")
+    y = paliers(d, y + 10, [
+        ("Jusqu'à 1/10", "des heures\nà + 10 %", "clair"),
+        ("Au-delà", "des heures\nà + 25 %", "moyen"),
+        ("Plafond", "1/3 de la durée\ncontractuelle", "orange"),
+    ], hauteur=215)
+    y = encart(d, y + 8, "Ce que le temps partiel ne réduit pas",
+           "Formation, promotion, ancienneté, droits aux congés : identiques. "
+           "Et une priorité pour occuper un temps plein dans votre catégorie.")
+    y = encart(d, y + 6, "Même à temps partiel",
+           "Une journée de travail ne peut pas être fractionnée en plus de deux "
+           "interruptions, et deux interruptions ne peuvent dépasser deux heures.")
+    encart(d, y + 6, "À vérifier sur votre contrat",
+           "La durée mensuelle, la répartition des horaires entre les jours, et la limite "
+           "des heures complémentaires. Le temps partiel ne peut pas vous être imposé "
+           "sans votre accord.")
+    pied(d, "Une heure complémentaire se paie plus : +10 % ou +25 %.",
+         "Article 9 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post23", "2027_02_post_23_visuel_temps_partiel_CCN.jpeg")
+
+
+def post24():
+    img, d = nouveau()
+    y = entete(d, M4, "Vos congés payés", "Trente jours ouvrables, soit cinq semaines.")
+    y = paliers(d, y + 10, [
+        ("2,5 jours", "acquis par mois\nde travail", "clair"),
+        ("30 jours", "ouvrables\npar an", "moyen"),
+        ("12 jours", "consécutifs minimum\nentre mai et octobre", "orange"),
+    ], hauteur=215)
+    y = encart(d, y + 8, "Les dates se préparent",
+           "Vos souhaits sont transmis avant le 1er février ; les dates sont fixées "
+           "avant le 1er mars. Passé le 30 avril, les jours non pris sont perdus — "
+           "sauf maladie, maternité ou accident du travail.")
+    y = encart(d, y + 6, "Un piège fréquent",
+           "La période de référence court du 1er juin au 31 mai, pas sur l'année civile. "
+           "Un jour de congé posé en janvier se compte donc sur l'exercice précédent.")
+    encart(d, y + 6, "Et si vous arrivez en cours d'année ?",
+           "Les congés s'acquièrent au prorata : 2,5 jours ouvrables par mois de travail "
+           "effectif. Une arrivée au 1er novembre ouvre donc droit à 17,5 jours, arrondis "
+           "à 18.")
+    pied(d, "Trente jours ouvrables, et pas un de moins.",
+         "Article 18.1 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post24", "2027_02_post_24_visuel_conges_payes_CCN.jpeg")
+
+
+def post25():
+    img, d = nouveau()
+    y = entete(d, M4, "Fractionner, ça paie", "Des jours en plus, si vous partez hors saison.")
+    y = paliers(d, y + 10, [
+        ("3 à 5 jours", "pris hors\n1er mai – 31 oct.", "clair"),
+        ("+ 1 jour", "de congé\nsupplémentaire", "moyen"),
+        ("6 jours et plus", "pris hors période", "orange"),
+    ], hauteur=215)
+    y = encart(d, y + 8, "La condition à ne pas rater",
+           "Vous devez avoir pris au moins 12 jours ouvrables consécutifs entre le "
+           "1er mai et le 31 octobre. Sans cela, pas de jours supplémentaires.")
+    y = encart(d, y + 6, "Ce qui compte",
+           "Seul le congé principal ouvre droit au bonus — pas la cinquième semaine. "
+           "La convention renvoie à la loi (art. L. 3141-23) ; un accord d'entreprise "
+           "peut en disposer autrement.")
+    encart(d, y + 6, "Un exemple",
+           "Vous prenez 3 semaines en août et 6 jours en novembre : ces 6 jours, pris hors "
+           "de la période du 1er mai au 31 octobre, ouvrent droit à 2 jours de congé "
+           "supplémentaires.")
+    pied(d, "Deux jours de plus si vous prenez six jours hors saison.",
+         "Article 18.2 de la CCN et code du travail, L. 3141-23")
+    return enregistrer(img, "Post25", "2027_02_post_25_visuel_fractionnement_conges.jpeg")
+
+
+def post26():
+    img, d = nouveau()
+    y = entete(d, M4, "Mariage, naissance, deuil", "Le barème complet, y compris les cas qu'on oublie.")
+    y = rangees(d, y, [
+        ("Mariage ou PACS", "4 jours", "moyen", "ouvrables, consécutifs"),
+        ("Décès du conjoint", "5 jours", "foncé", "ouvrables"),
+        ("Décès d'un enfant", "5 jours", "foncé", "7 jours ouvrés si moins de 25 ans"),
+        ("Décès d'un frère ou d'une sœur", "3 jours", "moyen", None),
+        ("Annonce d'un handicap", "2 jours", "clair", "ouvrables"),
+        ("Hospitalisation d'un enfant", "2 jours", "clair", "rémunérés, moins de 14 ans"),
+    ], hauteur=88, ecart=8)
+    y = encart(d, y + 10, "Une différence à connaître",
+           "Le texte prévoit 3 jours pour le décès du père ou de la mère du conjoint, mais "
+           "1 jour seulement pour celui du partenaire de PACS. Une asymétrie du barème, "
+           "à connaître avant de poser la question.")
+    pied(d, "Le barème couvre aussi les grands-parents, les beaux-parents et le concubin.",
+         "Article 19.1 de la CCN — avenant n° 52 du 13 juillet 2023")
+    return enregistrer(img, "Post26", "2027_02_post_26_visuel_evenements_familiaux_CCN.jpeg")
+
+
+def post27():
+    img, d = nouveau()
+    y = entete(d, M4, "Enfant malade",
+               "Une absence autorisée, mais pas toujours payée. La nuance est là.")
+    y = paliers(d, y + 10, [
+        ("3 jours / an", "enfant malade\nnon rémunérés", "clair"),
+        ("5 jours / an", "si moins d'un an\nou 3 enfants", "moyen"),
+        ("2 jours payés", "hospitalisation\nmoins de 14 ans", "orange"),
+    ], hauteur=215)
+    y = encart(d, y + 8, "Ce que la convention prévoit",
+           "L'absence pour enfant malade est autorisée jusqu'à 3 jours par an, 5 dans "
+           "les cas ci-dessus — mais elle n'est pas rémunérée. Elle ne peut pas non plus "
+           "être déduite de vos congés payés.")
+    y = encart(d, y + 6, "Et une vraie protection",
+           "En cas d'hospitalisation d'un enfant de moins de 14 ans, vous avez droit à "
+           "2 jours rémunérés par année civile et par enfant.")
+    encart(d, y + 6, "Le réflexe",
+           "Prévenez l'employeur sans attendre et transmettez un justificatif médical. "
+           "Une absence autorisée ne doit pas être portée en absence injustifiée.")
+    pied(d, "Autorisée ne veut pas dire payée — sauf hospitalisation.",
+         "Articles 19.2 et 19.3 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post27", "2027_03_post_27_visuel_enfant_malade_CCN.jpeg")
+
+
+def post28():
+    img, d = nouveau()
+    y = entete(d, M4, "Télétravail",
+               "La convention ne le prévoit pas — un accord de branche de 2018, si.")
+    y = rangees(d, y, [
+        ("Présence obligatoire dans l'office", "8 jours / mois", "foncé",
+         "dont au moins 1 jour par semaine"),
+        ("Réponse de l'employeur à une demande", "2 mois", "moyen",
+         "par écrit, et motivée en cas de refus"),
+        ("Préavis si retour imposé au bureau", "1 mois", "moyen", None),
+        ("Équipements et frais", "à sa charge", "clair",
+         "le matériel personnel ne peut être imposé"),
+        ("Accident au domicile", "présumé AT", "clair", "pendant l'activité"),
+    ], hauteur=104, ecart=10)
+    y = encart(d, y + 10, "Par où commencer",
+           "La demande doit être écrite et motivée. L'employeur répond par écrit dans les "
+           "deux mois — et doit motiver un refus. Passé ce délai sans réponse, relancez.")
+    pied(d, "Ne peut être imposé, ni servir de motif de rupture.",
+         "Accord de branche du 14 juin 2018 — en vigueur depuis le 1er juillet 2018")
+    return enregistrer(img, "Post28", "2027_03_post_28_visuel_teletravail_CCN.jpeg")
+
+
+def post29():
+    img, d = nouveau()
+    y = entete(d, M5, "Maladie : votre salaire",
+               "Maintenu à 100 %, dès six mois d'ancienneté — sous conditions.")
+    y = paliers(d, y + 10, [
+        ("Moins de 6 mois", "les IJ seulement", "clair"),
+        ("Dès 6 mois", "100 % du brut", "moyen"),
+        ("Sans droit aux IJ", "50 %, 30 jours", "orange"),
+    ], hauteur=215)
+    y = encart(d, y + 8, "Le droit, précisément",
+           "Six mois de présence dans l'office ouvrent droit au maintien du salaire "
+           "brut, pendant six mois consécutifs ou non sur douze mois — à condition "
+           "d'avoir droit aux indemnités journalières.")
+    y = encart(d, y + 6, "Et la carence",
+           "Quatre jours calendaires pour les arrêts de moins de 21 jours, sauf au "
+           "premier arrêt, et sauf accident du travail ou maladie de longue durée.")
+    encart(d, y + 6, "Ce qu'il faut transmettre",
+           "L'arrêt doit parvenir à la CRPCEN sous 48 heures, par courrier, en avis sécurisé. "
+           "Sans cela, les indemnités ne sont pas versées — et le maintien de salaire "
+           "n'a plus de base.")
+    pied(d, "Six mois d'ancienneté, six mois de salaire maintenu.",
+         "Article 20 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post29", "2027_03_post_29_visuel_maintien_salaire_CCN.jpeg")
+
+
 POSTS = {
     12: post12, 13: post13, 14: post14, 15: post15, 16: post16,
     17: post17, 18: post18, 19: post19, 20: post20, 21: post21,
+    23: post23, 24: post24, 25: post25, 26: post26,
+    27: post27, 28: post28, 29: post29,
 }
 
 if __name__ == "__main__":
