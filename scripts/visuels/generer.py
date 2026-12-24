@@ -269,6 +269,32 @@ M4 = "MODULE 4 · TEMPS & CONGÉS"
 M5 = "MODULE 5 · SANTÉ & FAMILLE"
 
 
+def post22():
+    img, d = nouveau()
+    y = entete(d, M4, "Combien devez-vous travailler ?",
+               "35 heures, forfaits, plafonds : ce que la convention encadre.")
+    y = paliers(d, y + 10, [
+        ("Semaine civile", "9 h max\npar jour", "clair"),
+        ("Forfait heures", "10 h max\n48 h / semaine", "moyen"),
+        ("Forfait jours", "218 jours\npar an max", "orange"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "Le principe",
+           "La durée est fixée par la loi : 35 heures par semaine. Un accord "
+           "d'entreprise — ou, à défaut, l'employeur — peut en fixer une autre, "
+           "par écrit (art. 7).")
+    y = encart(d, y + 6, "Aménager sans heures supplémentaires",
+           "Répartition inégale, horaires individualisés (report de 4 h par semaine, "
+           "16 h par mois), jours de repos RTT : moitié à la main de l'employeur, "
+           "moitié à la vôtre (art. 8.1 et 8.2).")
+    encart(d, y + 6, "Forfait-jours : des garde-fous",
+           "C.2 à C.4 sur proposition, C.1 sur demande ; 218 jours (solidarité incluse) ; "
+           "au moins 120 % du minimum ; décompte trimestriel, entretien annuel. "
+           "Refuser n'est pas une faute.")
+    pied(d, "Dans la semaine civile, 9 heures par jour au maximum.",
+         "Articles 7 et 8 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post22", "2027_01_post_22_visuel_duree_travail_CCN.jpeg")
+
+
 def post23():
     img, d = nouveau()
     y = entete(d, M4, "Temps partiel", "Mêmes droits, salaire au prorata.")
@@ -431,11 +457,124 @@ def post29():
     return enregistrer(img, "Post29", "2027_03_post_29_visuel_maintien_salaire_CCN.jpeg")
 
 
+def post30():
+    img, d = nouveau()
+    y = entete(d, M5, "Le premier arrêt est sans carence",
+               "Et quand les 4 jours s'appliquent — ou pas.")
+    y = paliers(d, y + 10, [
+        ("Premier arrêt", "0 jour\nde carence", "clair"),
+        ("Arrêts suivants*", "4 jours\ncalendaires", "orange"),
+        ("AT / maladie longue durée", "0 jour\nde carence", "clair"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "La règle (art. 20.4)",
+           "Les 4 jours de carence ne visent que les arrêts de moins de 21 jours, dans "
+           "l'année qui suit le premier arrêt de travail.")
+    y = encart(d, y + 6, "La carence, c'est quoi ?",
+           "Un délai pendant lequel l'employeur ne verse pas le maintien de salaire. "
+           "Pendant ce délai, la CRPCEN et la prévoyance versent leurs indemnités.")
+    encart(d, y + 6, "Le maintien a ses conditions",
+           "Six mois de présence ; six mois de maintien, consécutifs ou non, sur les douze "
+           "premiers mois à compter du premier arrêt.")
+    pied(d, "* dans l'année qui suit le premier arrêt, pour les arrêts de moins de 21 jours.",
+         "Article 20 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post30", "2027_03_post_30_visuel_premier_arret_sans_carence_CCN.jpeg")
+
+
+def post31():
+    img, d = nouveau()
+    y = entete(d, M5, "Maternité et adoption :",
+               "Salaire maintenu, congés préservés.")
+    y = paliers(d, y + 10, [
+        ("Congé maternité", "Salaire\nmaintenu", "clair"),
+        ("Congé d'adoption", "Mêmes\nrègles", "moyen"),
+        ("Congés payés", "Aucune\ndiminution", "clair"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "Article 23.1 : le salaire",
+           "Pendant le congé légal de maternité, l'employeur verse une somme égale au "
+           "salaire brut et perçoit les indemnités journalières en votre nom.")
+    y = encart(d, y + 6, "Article 23.2 : jamais une maladie",
+           "Le congé de maternité n'est jamais assimilé à un congé maladie : aucune "
+           "diminution de la durée des congés payés.")
+    encart(d, y + 6, "Article 23.3 : l'adoption",
+           "Le congé d'adoption suit exactement les mêmes règles.")
+    pied(d, "Le congé de maternité ne réduit jamais vos congés payés.",
+         "Article 23 de la CCN — IDCC 2205")
+    return enregistrer(img, "Post31", "2027_03_post_31_visuel_maternite_adoption_CCN.jpeg")
+
+
+def post32():
+    img, d = nouveau()
+    y = entete(d, M5, "Devenir parent :",
+               "3 jours, puis 25 jours.")
+    y = paliers(d, y + 10, [
+        ("Congé de naissance", "3 jours\nouvrables", "clair"),
+        ("Congé de paternité", "25 jours\ncalendaires", "moyen"),
+        ("Naissance multiple", "32 jours\ncalendaires", "orange"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "L'ordre à respecter",
+           "1. Les 3 jours de congé de naissance (art. 19.1 ; C. trav.). 2. Les 4 jours "
+           "consécutifs qui suivent. 3. Les 21 jours calendaires, fractionnables.")
+    y = encart(d, y + 6, "Un droit du code du travail",
+           "Le congé de naissance de 3 jours est prévu par le code du travail "
+           "(L. 3142-1, 3°) ; la convention le rappelle.")
+    encart(d, y + 6, "À ne pas confondre",
+           "Le congé de naissance (3 jours) et le congé de paternité (25 jours) sont "
+           "deux droits distincts, qui se cumulent dans cet ordre.")
+    pied(d, "4 jours consécutifs, puis 21 jours — 32 jours si naissance multiple.",
+         "Article 19.1 de la CCN ; C. trav. L. 3142-1 et L. 1225-35")
+    return enregistrer(img, "Post32", "2027_04_post_32_visuel_conge_naissance_paternite_CCN.jpeg")
+
+
+def post33():
+    img, d = nouveau()
+    y = entete(d, M5, "Prévoyance :",
+               "Décès, arrêt, invalidité.")
+    y = paliers(d, y + 10, [
+        ("Prévoyance", "0,75 %\nemployeur", "clair"),
+        ("Part salariale*", "0,15 %\nen 2026", "orange"),
+        ("Dépendance", "0,10 %\nemployeur", "clair"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "Trois risques couverts",
+           "Décès (capital, rente éducation), incapacité temporaire (indemnités "
+           "journalières), invalidité permanente (rente).")
+    y = encart(d, y + 6, "Qui paie ? (art. 37.1)",
+           "Principe : cotisations à la charge de l'employeur. Par accord de branche, une "
+           "participation salariale est possible : 0,15 % en 2026, pour un total de 0,90 %.")
+    encart(d, y + 6, "Dépendance totale",
+           "Un second contrat collectif obligatoire couvre le risque de dépendance.")
+    pied(d, "* taux 2026 de l'accord du 22 janvier 2026 — à revérifier avant diffusion en 2027.",
+         "Article 37 de la CCN — accords du 17/12/2009 et du 22/01/2026")
+    return enregistrer(img, "Post33", "2027_04_post_33_visuel_prevoyance_CCN.jpeg")
+
+
+def post34():
+    img, d = nouveau()
+    y = entete(d, M5, "Mutuelle santé :",
+               "L'employeur en paie la moitié.")
+    y = paliers(d, y + 10, [
+        ("Employeur", "50 %\nde la cotisation", "clair"),
+        ("Salarié", "50 %\nde la cotisation", "moyen"),
+        ("Solidarité", "2 %\ndes cotisations", "clair"),
+    ], hauteur=205)
+    y = encart(d, y + 8, "Deux formules",
+           "« Isolé » ou « famille » (conjoint, Pacs, concubin, enfants à charge). "
+           "L'adhésion est obligatoire, sauf dispense prévue.")
+    y = encart(d, y + 6, "Qui paie ? (art. 6.2)",
+           "L'employeur prend en charge la moitié de la cotisation, après déduction des "
+           "prélèvements mutualisés ; l'autre moitié reste à votre charge.")
+    encart(d, y + 6, "Fin du contrat",
+           "Portabilité gratuite de la couverture, dans la limite de douze mois (art. 3.5.1).")
+    pied(d, "Cotisées à parts égales : moitié employeur, moitié salarié.",
+         "Accord du 9 septembre 2015 — complémentaire santé")
+    return enregistrer(img, "Post34", "2027_04_post_34_visuel_mutuelle_sante_CCN.jpeg")
+
+
 POSTS = {
     12: post12, 13: post13, 14: post14, 15: post15, 16: post16,
     17: post17, 18: post18, 19: post19, 20: post20, 21: post21,
-    23: post23, 24: post24, 25: post25, 26: post26,
-    27: post27, 28: post28, 29: post29,
+    22: post22, 23: post23, 24: post24, 25: post25, 26: post26,
+    27: post27, 28: post28, 29: post29, 30: post30, 31: post31,
+    32: post32, 33: post33, 34: post34,
 }
 
 if __name__ == "__main__":

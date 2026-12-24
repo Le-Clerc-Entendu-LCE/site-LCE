@@ -124,28 +124,41 @@ def bloc_encart_reflexe(texte):
 # ─── assemblage ────────────────────────────────────────────────────────────
 
 def rendre(episode, module, sujet, titre, sous_titre, blocs,
-           prochain, cta, commentaire="", article=""):
+           prochain, cta, commentaire="", article="", hors_serie=False):
     logo = _logo()
     corps = "\n        ".join(blocs)
     # « 3 — Rémunération » doit donner « Module 3 — Rémunération »,
     # et « Vie collective » donner « Module — Vie collective »
     libelle_module = (f"Module {module}" if module[:1].isdigit()
                       else f"Module — {module}")
-    note = (f"Épisode {episode} de la série pédagogique consacrée à la convention collective "
-            f"nationale du notariat (IDCC&nbsp;2205, brochure&nbsp;3134)"
-            + (f" — {article}" if article else "")
-            + ". Un épisode par semaine, de septembre&nbsp;2026 à juin&nbsp;2027.")
-
     # dans le commentaire, le titre doit être en texte brut : y laisser un
     # <sup> ou un &nbsp; casse la lisibilité du fichier et trompe les outils
     titre_brut = re.sub(r"<[^>]+>", "", titre).replace("&nbsp;", " ")
+    if hors_serie:
+        note = ("E-mail hors-série du syndicat Le Clerc Entendu, syndicat indépendant "
+                "des salariés du notariat (IDCC&nbsp;2205, brochure&nbsp;3134).")
+        fil = f"Hors-série &nbsp;·&nbsp; {libelle_module}" if module else "Hors-série"
+        ouverture_commentaire = f"Hors-série — « {titre_brut} »"
+        commande = "     Diffusion via le workflow 28 (formulaire 33)."
+    else:
+        note = (f"Épisode {episode} de la série pédagogique consacrée à la convention collective "
+                f"nationale du notariat (IDCC&nbsp;2205, brochure&nbsp;3134)"
+                + (f" — {article}" if article else "")
+                + ". Un épisode par semaine, de septembre&nbsp;2026 à juin&nbsp;2027.")
+        fil = f"Série pédagogique CCN &nbsp;·&nbsp; Épisode {episode} sur 45 &nbsp;·&nbsp; {libelle_module}"
+        ouverture_commentaire = f"Post {episode:02d} — « {titre_brut} »"
+        commande = ("     Diffusion via le workflow 28 :\n"
+                    "       cd /mnt/Documents/Documents/20 - SYNDICAT LCE/site-LCE && "
+                    "python3 scripts/diffuser_ccn.py \\\n"
+                    f'         --sujet "{sujet}" ../Communication/Post{episode:02d}/email_membres.html')
 
-    return f"""<!-- Post {episode:02d} — « {titre_brut} »
+    bloc_prochain = (f'<p style="margin:0 0 14px 0;"><strong>Prochain épisode&nbsp;:</strong> '
+                     f"{prochain}</p>" if prochain else "")
+
+    return f"""<!-- {ouverture_commentaire}
      BROUILLON — à relire par Bernard avant diffusion.
 {commentaire}
-     Diffusion via le workflow 28 :
-       cd /mnt/Documents/Documents/20 - SYNDICAT LCE/site-LCE && python3 scripts/diffuser_ccn.py \\
-         --sujet "{sujet}" ../Communication/Post{episode:02d}/email_membres.html
+{commande}
      Puis approuver dans Mounch (Approbations). -->
 <!DOCTYPE html>
 <html lang="fr">
@@ -179,7 +192,7 @@ def rendre(episode, module, sujet, titre, sous_titre, blocs,
         </tr>
         <tr>
           <td align="center" style="padding:4px 32px 0 32px;">
-            <p style="margin:0;font-size:11px;color:#999999;font-family:Arial,Helvetica,sans-serif;letter-spacing:0.5px;">Série pédagogique CCN &nbsp;·&nbsp; Épisode {episode} sur 45 &nbsp;·&nbsp; {libelle_module}</p>
+            <p style="margin:0;font-size:11px;color:#999999;font-family:Arial,Helvetica,sans-serif;letter-spacing:0.5px;">{fil}</p>
           </td>
         </tr>
 
@@ -194,7 +207,7 @@ def rendre(episode, module, sujet, titre, sous_titre, blocs,
 
         <tr>
           <td style="padding:20px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#333333;">
-            <p style="margin:0 0 14px 0;"><strong>Prochain épisode&nbsp;:</strong> {prochain}</p>
+            {bloc_prochain}
             <p style="margin:0 0 14px 0;">{cta}</p>
           </td>
         </tr>
