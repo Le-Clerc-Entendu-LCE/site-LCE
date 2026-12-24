@@ -46,7 +46,7 @@
 <body data-page="cotisation">
   <div id="lce-nav"></div>
 
-  <main style="padding-top:88px;">
+  <main class="page-main">
 
     <section class="page-header">
       <div class="container">
@@ -71,9 +71,9 @@
             <p>La cotisation est volontairement modique&nbsp;: elle garantit l'indépendance totale du syndicat, financé uniquement par ses adhérents.</p>
 
             <div class="bg-marine p-4 rounded-3 mt-4 text-center">
-              <span class="small text-uppercase fw-bold" style="letter-spacing:0.08em; color:#F47920;">Cotisation 2027</span>
-              <div class="display-5 fw-bold mt-2 mb-1" style="color:#FFFFFF;">10&nbsp;€</div>
-              <p class="mb-0 small" style="color:rgba(255,255,255,0.85);">par adhérent et par an</p>
+              <span class="small text-uppercase fw-bold label-kicker">Cotisation 2027</span>
+              <div class="display-5 fw-bold mt-2 mb-1 text-white">10&nbsp;€</div>
+              <p class="mb-0 small text-white-soft">par adhérent et par an</p>
             </div>
 
             <div class="bg-sand p-4 rounded-3 mt-3">
@@ -93,7 +93,7 @@
               <table class="table align-middle mb-0">
                 <tbody>
                   <tr>
-                    <th scope="row" class="text-muted fw-normal" style="width:170px;">Bénéficiaire</th>
+                    <th scope="row" class="text-muted fw-normal w-170">Bénéficiaire</th>
                     <td class="fw-bold">Syndicat Le Clerc Entendu</td>
                   </tr>
                   <tr>
@@ -103,14 +103,14 @@
                   <tr>
                     <th scope="row" class="text-muted fw-normal">IBAN</th>
                     <td>
-                      <code id="iban" style="font-size:1.05rem; color:#1A2B4A; letter-spacing:0.5px;">FR76 1558 9569 0500 2374 5244 005</code>
+                      <code id="iban" class="iban-code">FR76 1558 9569 0500 2374 5244 005</code>
                       <button type="button" class="btn btn-sm btn-outline-secondary ms-2 align-baseline" data-copy="iban">Copier</button>
                     </td>
                   </tr>
                   <tr>
                     <th scope="row" class="text-muted fw-normal">BIC</th>
                     <td>
-                      <code id="bic" style="font-size:1.05rem; color:#1A2B4A; letter-spacing:0.5px;">CMBRFR2BARK</code>
+                      <code id="bic" class="iban-code">CMBRFR2BARK</code>
                       <button type="button" class="btn btn-sm btn-outline-secondary ms-2 align-baseline" data-copy="bic">Copier</button>
                     </td>
                   </tr>
@@ -122,7 +122,7 @@
               </table>
 
               <!-- Encadré anti-fraude -->
-              <div class="bg-sand p-4 rounded-3 mt-4" style="border-left:4px solid #F47920;">
+              <div class="bg-sand p-4 rounded-3 mt-4 note-left">
                 <strong class="text-orange d-block mb-2">⚠️ Vérification de sécurité</strong>
                 <p class="small mb-2">Cette page, servie en <strong>HTTPS sur <code>syndicat-lce.fr</code></strong> (vérifiez le cadenas et l'adresse dans votre navigateur), est notre <strong>unique référence officielle</strong>. Avant tout virement&nbsp;:</p>
                 <ul class="list-checked small mb-2">

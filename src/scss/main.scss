@@ -1,20 +1,29 @@
 // LCE brand variables — must be defined BEFORE bootstrap import
 $lce-orange: #F47920;
 $lce-orange-dark: #D9630D;
+// Teinte d'orange réservée au texte et aux liens sur fond clair : #F47920 ne
+// donne que 2,76:1 sur blanc, sous le seuil AA (4,5:1). #B34508 atteint 5,6:1
+// sur blanc et 5,1:1 sur le sable.
+$lce-orange-text: #B34508;
+$lce-orange-text-dark: #8C3506;
+// Orange clair réservé au texte posé sur les fonds marines (navbar, héros).
+// #F47920 y tombe à ~4:1 dès qu'un voile clair est appliqué par-dessus.
+$lce-orange-light: #FFA65C;
 $lce-marine: #1A2B4A;
 $lce-marine-dark: #0F1B30;
 $lce-white: #FFFFFF;
 $lce-sand: #FBF7F2;
 
-// Bootstrap overrides
-$primary: $lce-orange;
+// Bootstrap overrides — le texte blanc sur orange n'atteint 4,5:1 que sur la
+// teinte foncée ; $primary sert donc au fond des boutons, pas aux accents.
+$primary: $lce-orange-text;
 $secondary: $lce-marine;
 $dark: $lce-marine;
 $light: $lce-sand;
 $body-color: $lce-marine;
 $body-bg: $lce-white;
-$link-color: $lce-orange;
-$link-hover-color: $lce-orange-dark;
+$link-color: $lce-orange-text;
+$link-hover-color: $lce-orange-text-dark;
 
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
   "Helvetica Neue", Arial, sans-serif;
@@ -24,8 +33,32 @@ $headings-color: $lce-marine;
 $border-radius: 0.5rem;
 $border-radius-lg: 0.75rem;
 
-// Bootstrap (full import — tree-shakeable later if needed)
-@import "bootstrap/scss/bootstrap";
+// Bootstrap — import ciblé : seuls les modules réellement utilisés sont chargés
+// (le paquet complet pesait 238 Ko pour ~60 Ko utiles).
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
 
 // ---------- Global ----------
 body {
@@ -37,7 +70,7 @@ body {
   color: $lce-marine !important;
 }
 .text-orange {
-  color: $lce-orange !important;
+  color: $lce-orange-text !important;
 }
 .bg-marine {
   background-color: $lce-marine !important;
@@ -96,7 +129,7 @@ body {
     &:hover,
     &:focus,
     &.active {
-      color: $lce-orange !important;
+      color: $lce-orange-light !important;
     }
   }
 
@@ -117,7 +150,7 @@ body {
     &:hover,
     &:focus {
       background-color: rgba(255, 255, 255, 0.08);
-      color: $lce-orange;
+      color: $lce-orange-light;
     }
   }
 
@@ -156,8 +189,8 @@ body {
 
     &:hover,
     &:focus {
-      background-color: $lce-orange;
-      border-color: $lce-orange;
+      background-color: $lce-orange-text;
+      border-color: $lce-orange-text;
       color: $lce-white !important;
     }
   }
@@ -200,7 +233,7 @@ body {
   .hero-kicker {
     display: inline-block;
     background: rgba(244, 121, 32, 0.18);
-    color: $lce-orange;
+    color: $lce-orange-light;
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -277,7 +310,7 @@ body {
     height: 58px;
     border-radius: 14px;
     background-color: rgba(244, 121, 32, 0.12);
-    color: $lce-orange;
+    color: $lce-orange-text;
     margin-bottom: 1.25rem;
     font-size: 1.5rem;
   }
@@ -296,7 +329,7 @@ body {
 
 // ---------- Banner independance ----------
 .banner-indep {
-  background-color: $lce-orange;
+  background-color: $lce-orange-text;
   color: $lce-white;
   padding: 3rem 0;
   text-align: center;
@@ -428,7 +461,7 @@ body {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: $lce-orange;
+    color: $lce-orange-text;
     font-weight: 600;
     margin-bottom: 0.35rem;
   }
@@ -508,7 +541,7 @@ main:focus {
 
   .news-date {
     font-size: 0.8rem;
-    color: $lce-orange;
+    color: $lce-orange-text;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -530,7 +563,7 @@ main:focus {
 .news-tag {
   display: inline-block;
   background-color: rgba(244, 121, 32, 0.12);
-  color: $lce-orange;
+  color: $lce-orange-text;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.25rem 0.7rem;
@@ -575,7 +608,7 @@ main:focus {
   .hero-kicker {
     display: inline-block;
     background: rgba(244, 121, 32, 0.18);
-    color: $lce-orange;
+    color: $lce-orange-light;
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -618,8 +651,8 @@ main:focus {
     }
 
     a {
-      color: $lce-orange;
-      &:hover { color: $lce-orange-dark; }
+      color: $lce-orange-text;
+      &:hover { color: $lce-orange-text-dark; }
     }
   }
 }
@@ -668,7 +701,7 @@ main:focus {
   bottom: 1.5rem;
   right: 1.5rem;
   z-index: 1030;
-  background-color: $lce-orange;
+  background-color: $lce-orange-text;
   color: $lce-white;
   padding: 0.85rem 1.5rem;
   border-radius: 999px;
@@ -678,7 +711,7 @@ main:focus {
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {
-    background-color: $lce-orange-dark;
+    background-color: $lce-orange-text-dark;
     color: $lce-white;
     transform: translateY(-2px);
   }
@@ -746,4 +779,64 @@ main:focus {
       font-weight: 700;
     }
   }
+}
+
+// ---------- Utilitaires (ex-styles en ligne) ----------
+.page-main {
+  padding-top: 88px;
+}
+
+.page-logo {
+  max-width: 160px;
+  width: 100%;
+  height: auto;
+}
+
+.mw-640 { max-width: 640px; }
+.mw-680 { max-width: 680px; }
+.mw-720 { max-width: 720px; }
+
+.w-170 { width: 170px; }
+
+.icon-inline {
+  vertical-align: -3px;
+}
+
+.letter-spaced {
+  letter-spacing: 0.06em;
+}
+
+.label-kicker {
+  letter-spacing: 0.08em;
+  color: $lce-orange;
+}
+
+.text-white-soft {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.iban-code {
+  font-size: 1.05rem;
+  color: $lce-marine;
+  letter-spacing: 0.5px;
+}
+
+.note-left {
+  border-left: 4px solid $lce-orange;
+}
+
+.sidebar-sticky {
+  top: 110px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }

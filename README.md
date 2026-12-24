@@ -10,9 +10,9 @@ du Notariat de France. Site statique multi-pages construit avec **Bun + Vite
 
 - **Runtime / gestionnaire de paquets** : [Bun](https://bun.sh) 1.3+
 - **Bundler** : [Vite](https://vitejs.dev) 6 (mode MPA — multi-pages)
-- **CSS** : Bootstrap 5.3 personnalisé via SCSS (sass-embedded)
-- **JS** : modules Bootstrap importés à la carte (collapse, dropdown,
-  modal, tab, offcanvas)
+- **CSS** : Bootstrap 5.3 personnalisé via SCSS (sass-embedded), import
+  ciblé des modules utilisés seulement
+- **JS** : modules Bootstrap importés à la carte (collapse, dropdown)
 - **Aucune dépendance CDN** — tout est bundlé dans `dist/assets/`
 
 ## Prérequis
@@ -71,7 +71,7 @@ bun run build
 
 Génère le site statique dans `dist/` :
 
-- HTML des 7 pages (injection d'assets hashés)
+- HTML des 15 pages + la page 404 (injection d'assets hashés)
 - `dist/assets/main-[hash].css` — Bootstrap + styles LCE compilés
 - `dist/assets/main-[hash].js` — JS bundlé (Bootstrap + layout)
 - `dist/logo_LCE.png` — copié depuis `public/`
@@ -87,7 +87,9 @@ Pour vérifier le rendu final avant un commit : `bun run preview` (sert
 .
 ├── .github/workflows/deploy.yml   # Build + déploiement GH Pages
 ├── public/                        # Assets copiés tels quels dans dist/
-│   └── logo_LCE.png
+│   ├── logo_LCE.png               # original 800 px (og:image)
+│   ├── logo_LCE-96/-192/-384.png  # variantes pour la navbar et les pages
+│   └── calendrier-LCE-2027.pdf …
 ├── src/
 │   ├── js/
 │   │   ├── main.js                # Point d'entrée : SCSS + Bootstrap + layout
@@ -97,10 +99,19 @@ Pour vérifier le rendu final avant un commit : `bun run preview` (sert
 ├── index.html                     # Accueil
 ├── qui-sommes-nous.html
 ├── vos-droits.html
+├── section-syndicale.html
+├── metier-clerc-notaire.html
+├── metier-assistant-juridique.html
+├── metier-negociateur-immobilier.html
+├── metier-comptable-taxateur.html
 ├── actualites.html
 ├── adherer.html
+├── cotisation.html
+├── rejoindre.html
 ├── contact.html
 ├── mentions-legales.html
+├── plan-du-site.html
+├── 404.html                       # page d'erreur GitHub Pages
 ├── vite.config.js                 # Config MPA, base './', silence Sass deps
 ├── package.json
 └── bun.lock                       # Lockfile Bun (committé)
@@ -145,7 +156,10 @@ simultanément.
 ## Modifier la charte graphique
 
 Les couleurs LCE (orange `#F47920`, marine `#1A2B4A`) sont définies en haut
-de `src/scss/main.scss`. Elles sont réassignées aux variables Bootstrap
+de `src/scss/main.scss`. Trois teintes dérivées servent au texte : `$lce-orange-text`
+(`#B34508`, contraste AA sur blanc et sable), `$lce-orange-text-dark` (survol)
+et `$lce-orange-light` (`#FFA65C`, orange sur fond marine). `$lce-orange` reste
+pour les fonds, filets et accents. Elles sont réassignées aux variables Bootstrap
 **avant** l'`@import "bootstrap/scss/bootstrap"`, donc elles propagent
 partout (boutons, liens, focus, etc.).
 
@@ -155,8 +169,8 @@ en haut du fichier — tout le thème se met à jour au rebuild.
 ## Ajouter un module Bootstrap JS
 
 Par défaut, seuls les modules utilisés sont importés dans `src/js/main.js` :
-collapse, dropdown, modal, tab, offcanvas. Pour en ajouter un autre (toast,
-tooltip, etc.) :
+collapse (qui porte aussi l'accordéon) et dropdown. Pour en ajouter un autre
+(toast, tooltip, etc.) :
 
 ```js
 import 'bootstrap/js/dist/toast';
@@ -223,7 +237,7 @@ statiques complets. Ils référencent `/src/js/main.js`, qui :
 
 1. importe le SCSS (`import '../scss/main.scss'`) — compilé par Vite ;
 2. importe des modules Bootstrap depuis `node_modules` ;
-3. importe le logo via `import logoUrl from '/logo_LCE.png'` (syntaxe Vite) ;
+3. importe le logo via `import logoUrl from '/logo_LCE-96.png'` (syntaxe Vite) ;
 4. injecte le contenu de la navbar et du footer dans les slots vides.
 
 Un aperçu en `file://` ou via un serveur statique basique ne sait faire

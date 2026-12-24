@@ -1,5 +1,5 @@
 // Shared navigation and footer for all pages
-import logoUrl from '/logo_LCE.png';
+import logoUrl from '/logo_LCE-96.png';
 
 const NAV_LINKS = [
   { href: 'index.html', label: 'Accueil', key: 'accueil' },
@@ -20,13 +20,20 @@ const NAV_LINKS = [
 ];
 
 function buildNavbar(activeKey) {
+  // Page courante, pour marquer l'entrée exacte dans le sous-menu « Le métier ».
+  const currentPage =
+    typeof window !== 'undefined'
+      ? window.location.pathname.split('/').pop() || 'index.html'
+      : '';
   const links = NAV_LINKS.map((l) => {
     if (l.children) {
       const items = l.children
-        .map(
-          (c) =>
-            `<li><a class="dropdown-item" href="${c.href}">${c.label}</a></li>`
-        )
+        .map((c) => {
+          const current = c.href === currentPage;
+          return `<li><a class="dropdown-item${current ? ' active' : ''}" href="${
+            c.href
+          }"${current ? ' aria-current="page"' : ''}>${c.label}</a></li>`;
+        })
         .join('');
       return `
         <li class="nav-item dropdown">
@@ -39,7 +46,9 @@ function buildNavbar(activeKey) {
     }
     return `<li class="nav-item"><a class="nav-link${
       l.key === activeKey ? ' active' : ''
-    }" href="${l.href}">${l.label}</a></li>`;
+    }" href="${l.href}"${
+      l.key === activeKey ? ' aria-current="page"' : ''
+    }>${l.label}</a></li>`;
   }).join('');
 
   return `
@@ -61,7 +70,9 @@ function buildNavbar(activeKey) {
         <ul class="navbar-nav ms-auto align-items-lg-center">
           ${links}
           <li class="nav-item">
-            <a class="nav-link btn-nav-adherer" href="adherer.html">Adhérer</a>
+            <a class="nav-link btn-nav-adherer" href="adherer.html"${
+              activeKey === 'adherer' ? ' aria-current="page"' : ''
+            }>Adhérer</a>
           </li>
         </ul>
       </div>
@@ -124,16 +135,16 @@ function buildFooter() {
           10469169600017</p>
           <p class="mb-3"><strong class="text-white">Email</strong><br>
           <a href="mailto:sg@syndicat-lce.fr">sg@syndicat-lce.fr</a></p>
-          <p class="mb-0" style="display:flex;gap:1.25rem;align-items:center;">
-            <a href="https://www.linkedin.com/company/116049523/" target="_blank" rel="noopener" aria-label="LinkedIn LCE" title="LinkedIn LCE" style="display:inline-flex;align-items:center;gap:.4rem;">
+          <p class="mb-0 footer-socials">
+            <a href="https://www.linkedin.com/company/116049523/" target="_blank" rel="noopener" aria-label="LinkedIn LCE" title="LinkedIn LCE" class="footer-social-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               <span>LinkedIn</span>
             </a>
-            <a href="https://x.com/LCE_Syndicat" target="_blank" rel="noopener" aria-label="X (Twitter) LCE" title="X (Twitter) LCE" style="display:inline-flex;align-items:center;gap:.4rem;">
+            <a href="https://x.com/LCE_Syndicat" target="_blank" rel="noopener" aria-label="X (Twitter) LCE" title="X (Twitter) LCE" class="footer-social-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               <span>X</span>
             </a>
-            <a href="https://www.facebook.com/profile.php?id=61590818273677" target="_blank" rel="noopener" aria-label="Facebook LCE" title="Facebook LCE" style="display:inline-flex;align-items:center;gap:.4rem;">
+            <a href="https://www.facebook.com/profile.php?id=61590818273677" target="_blank" rel="noopener" aria-label="Facebook LCE" title="Facebook LCE" class="footer-social-link">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
               <span>Facebook</span>
             </a>

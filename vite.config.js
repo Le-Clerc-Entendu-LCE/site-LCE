@@ -36,6 +36,7 @@ export default defineConfig({
         contact: resolve(__dirname, 'contact.html'),
         mentions: resolve(__dirname, 'mentions-legales.html'),
         plan: resolve(__dirname, 'plan-du-site.html'),
+        notfound: resolve(__dirname, '404.html'),
       },
     },
   },
