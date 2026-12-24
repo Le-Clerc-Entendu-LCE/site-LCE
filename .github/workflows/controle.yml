@@ -1,0 +1,44 @@
+name: Contrôle du site
+
+# Contrôle indépendant du déploiement : un échec ici n'empêche pas la
+# publication en production (c'est le workflow « Deploy to GitHub Pages » qui
+# publie). Il sert à repérer les régressions après chaque push.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build site
+        run: bun run build
+
+      - name: Vérifier le site construit
+        run: python3 scripts/verifier_site.py
+
+      # Vulnérabilités des dépendances : signalées sans faire échouer le
+      # contrôle, pour qu'une alerte publiée en amont ne bloque pas le site.
+      - name: Audit des dépendances
+        run: |
+          if ! bun audit; then
+            echo "::warning::bun audit signale des vulnérabilités dans les dépendances"
+          fi

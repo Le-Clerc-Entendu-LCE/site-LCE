@@ -226,6 +226,70 @@ refusing to allow a Personal Access Token to create or update workflow ...
 éditer le PAT sur https://github.com/settings/tokens pour activer ce scope,
 puis `git push` à nouveau.
 
+## Contrôle automatique du site
+
+Le workflow **`.github/workflows/controle.yml`** s'exécute à chaque push sur
+`main` et sur pull request. Il est **indépendant du déploiement** : un échec
+signale une régression mais n'empêche pas la publication (celle-ci relève
+uniquement de `deploy.yml`).
+
+Il construit le site puis lance `python3 scripts/verifier_site.py`, qui
+contrôle `dist/` :
+
+- chaque page HTML de la racine est bien construite (déclarée dans Vite) ;
+- balises correctement imbriquées ;
+- `<title>`, meta description, `canonical`, `lang="fr"` ;
+- un seul `<h1>`, aucune marche de plus d'un niveau entre titres ;
+- aucun attribut `style=` en ligne ;
+- blocs JSON-LD valides ;
+- liens et ressources internes existants ;
+- images avec `alt`, `target="_blank"` avec `rel="noopener"` ;
+- `sitemap.xml` cohérent avec les pages (`404.html` exclue), `robots.txt`,
+  `llms.txt` présents ;
+- `404.html` présente, en `noindex`, avec `<base href="/">`.
+
+En local :
+
+```bash
+bun run build && python3 scripts/verifier_site.py
+```
+
+Le même workflow lance `bun audit` ; une vulnérabilité est signalée sans
+faire échouer le contrôle (pour qu'une alerte publiée en amont ne bloque
+pas le site).
+
+## Retour arrière en production
+
+Un push sur `main` est publié aussitôt. En cas de régression visible en
+ligne :
+
+**Voie rapide — redéployer un état antérieur.** Dans GitHub, onglet
+*Actions* → *Deploy to GitHub Pages* → ouvrir la dernière exécution réussie
+avant la régression → *Re-run all jobs*. Le déploiement rejoue le commit de
+cette exécution : la production revient à cet état. Corriger ensuite sur
+`main` par un commit normal.
+
+**Voie propre — annuler le commit fautif.**
+
+```bash
+git log --oneline      # repérer le commit à annuler
+git revert <sha>       # crée un commit inverse
+git push origin main   # republie l'état antérieur
+```
+
+Pour plusieurs commits : `git revert --no-commit <avant>..<fautif>` puis
+`git commit`. Ne jamais réécrire l'historique de `main` (`push --force`) :
+le dépôt est public et le déploiement s'appuie sur l'historique.
+
+**Après le retour arrière**, vérifier la page :
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://syndicat-lce.fr/
+```
+
+GitHub Pages met les fichiers en cache quelques minutes : un rechargement
+forcé (`Ctrl+Maj+R`) peut être nécessaire.
+
 ---
 
 ## Dépannage
